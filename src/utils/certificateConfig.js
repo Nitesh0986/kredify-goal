@@ -68,7 +68,7 @@ export const CERTIFICATE_TEMPLATES = [
   {
     id: 'dec-product-understanding',
     month: 'DECEMBER',
-    label: 'December: Product Understanding',
+    label: 'December Task 3: Product Understanding',
     badge: 'Participation Only',
     eventName: 'Product Understanding',
     awardTitle: 'Certificate of Participation',
@@ -90,7 +90,7 @@ export const CERTIFICATE_TEMPLATES = [
   {
     id: 'dec-my2027-participation',
     month: 'DECEMBER',
-    label: 'December: My 2027 Make It Happen Night (Participation)',
+    label: 'December Task 1: My 2027 Make It Happen Night (Participation)',
     badge: 'Product Trial',
     eventName: 'My 2027: Make It Happen Night',
     awardTitle: 'Certificate of Participation',
@@ -109,10 +109,10 @@ export const CERTIFICATE_TEMPLATES = [
   {
     id: 'dec-my2027-winner',
     month: 'DECEMBER',
-    label: 'December: My 2027 Make It Happen Night (Top Creator)',
-    badge: 'Winner',
+    label: 'December Task 1: My 2027 Make It Happen Night (Top Prompt Creator)',
+    badge: 'Top Prompt Creator',
     eventName: 'My 2027: Make It Happen Night',
-    awardTitle: 'Top Game Creator',
+    awardTitle: 'Top Prompt / Game Creator',
     imagePath: '/templates/december-my2027-winner.jpg',
     width: 1024,
     height: 738,

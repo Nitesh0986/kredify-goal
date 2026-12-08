@@ -355,7 +355,8 @@ export default function App() {
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className={`text-[11px] font-bold uppercase tracking-wider ${style.accent}`}>
+                  <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${style.accent}`}>
+                    {tpl.month === 'DECEMBER' ? <Sparkles className="w-3.5 h-3.5" /> : <Calendar className="w-3.5 h-3.5" />}
                     {tpl.awardTitle}
                   </span>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${style.badge}`}>
