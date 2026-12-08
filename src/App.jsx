@@ -15,6 +15,7 @@ import {
   UploadCloud,
   FileArchive,
   Download,
+  Calendar,
 } from 'lucide-react';
 import CertificateCanvas from './components/CertificateCanvas';
 import {
@@ -62,8 +63,11 @@ export default function App() {
   const today = new Date().toISOString().slice(0, 10);
 
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('gsa_certify_theme') === 'dark');
+  const [activeMonth, setActiveMonth] = useState('DECEMBER'); // 'NOVEMBER' | 'DECEMBER'
   const [mode, setMode] = useState('INDIVIDUAL'); // 'INDIVIDUAL' | 'BULK'
-  const [selectedTplId, setSelectedTplId] = useState(CERTIFICATE_TEMPLATES[0].id);
+  const [selectedTplId, setSelectedTplId] = useState(
+    CERTIFICATE_TEMPLATES.find((t) => t.month === 'DECEMBER')?.id || CERTIFICATE_TEMPLATES[0].id
+  );
 
   // Individual state
   const [participantName, setParticipantName] = useState('Nitesh Barnwal');
@@ -116,6 +120,18 @@ export default function App() {
       setBulkParticipants(parseBulkLinesText(bulkPasteText));
     }
   }, [mode, bulkInputTab, bulkPasteText]);
+
+  const visibleTemplates = CERTIFICATE_TEMPLATES.filter((t) => t.month === activeMonth);
+
+  const handleSelectMonth = (monthKey) => {
+    setActiveMonth(monthKey);
+    const first = CERTIFICATE_TEMPLATES.find((t) => t.month === monthKey);
+    if (first) {
+      setSelectedTplId(first.id);
+      setEventName(first.eventName);
+      setDownloaded(false);
+    }
+  };
 
   const handleSelectTemplate = (tpl) => {
     setSelectedTplId(tpl.id);
@@ -287,9 +303,44 @@ export default function App() {
 
       {/* Main Studio */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        {/* Month Switcher Icon Pill (November / December) */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xs">
+            <button
+              type="button"
+              onClick={() => handleSelectMonth('NOVEMBER')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeMonth === 'NOVEMBER'
+                  ? 'bg-[#4285F4] text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Calendar className="w-4 h-4" />
+              November 2026
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectMonth('DECEMBER')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                activeMonth === 'DECEMBER'
+                  ? 'bg-gradient-to-r from-[#4285F4] via-[#EA4335] to-[#34A853] text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Sparkles className="w-4 h-4" />
+              December 2026
+            </button>
+          </div>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            {activeMonth === 'DECEMBER'
+              ? 'December: Product Understanding & My 2027: Make It Happen Night'
+              : 'November: Product Understanding & Game On: Imagine the Impossible'}
+          </span>
+        </div>
+
         {/* 3 Certificate Selector Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          {CERTIFICATE_TEMPLATES.map((tpl, idx) => {
+          {visibleTemplates.map((tpl, idx) => {
             const active = tpl.id === selectedTplId;
             const style = THEME_STYLES[idx % THEME_STYLES.length];
             return (

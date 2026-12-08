@@ -2,8 +2,10 @@ import { jsPDF } from 'jspdf';
 
 // Easy-to-replace pre-loaded certificate template configurations
 export const CERTIFICATE_TEMPLATES = [
+  // ===================== NOVEMBER 2026 =====================
   {
     id: 'product-understanding',
+    month: 'NOVEMBER',
     label: 'November Task 3: Product Understanding',
     badge: 'Participation Only',
     eventName: 'Product Understanding',
@@ -25,6 +27,7 @@ export const CERTIFICATE_TEMPLATES = [
   },
   {
     id: 'game-on-participation',
+    month: 'NOVEMBER',
     label: 'November Task 1: Game On Gemini (Participation)',
     badge: 'Participation',
     eventName: 'Game On: Imagine the Impossible',
@@ -43,6 +46,7 @@ export const CERTIFICATE_TEMPLATES = [
   },
   {
     id: 'game-on-winner',
+    month: 'NOVEMBER',
     label: 'November Task 1: Top Game Creator (Winner)',
     badge: 'Winner',
     eventName: 'Game On: Imagine the Impossible',
@@ -55,6 +59,68 @@ export const CERTIFICATE_TEMPLATES = [
       name: { x: 512, y: 366, maxWidth: 560, baseSize: 36, color: '#202124' },
       date: { x: 189, y: 612, maxWidth: 145, baseSize: 14, color: '#202124' },
       signature: { x: 835, y: 604, maxWidth: 160, baseSize: 32, color: '#1a73e8' },
+      qr: { x: 916, y: 618, size: 70 },
+      credentialId: { x: 38, y: 696 },
+    },
+  },
+
+  // ===================== DECEMBER 2026 =====================
+  {
+    id: 'dec-product-understanding',
+    month: 'DECEMBER',
+    label: 'December: Product Understanding',
+    badge: 'Participation Only',
+    eventName: 'Product Understanding',
+    awardTitle: 'Certificate of Participation',
+    imagePath: '/templates/product-understanding-participation.jpg',
+    width: 1024,
+    height: 738,
+    hasEventAndCollegeFields: true,
+    coords: {
+      name: { x: 512, y: 306, maxWidth: 530, baseSize: 34, color: '#202124' },
+      event: { x: 480, y: 392, maxWidth: 380, baseSize: 19, color: '#1a73e8' },
+      college: { x: 788, y: 438, maxWidth: 270, baseSize: 17, color: '#202124' },
+      date: { x: 235, y: 624, maxWidth: 190, baseSize: 15, color: '#202124' },
+      initiative: { x: 512, y: 624, maxWidth: 190, baseSize: 15, color: '#202124' },
+      signature: { x: 789, y: 616, maxWidth: 195, baseSize: 34, color: '#1a73e8' },
+      qr: { x: 916, y: 618, size: 70 },
+      credentialId: { x: 38, y: 696 },
+    },
+  },
+  {
+    id: 'dec-my2027-participation',
+    month: 'DECEMBER',
+    label: 'December: My 2027 Make It Happen Night (Participation)',
+    badge: 'Product Trial',
+    eventName: 'My 2027: Make It Happen Night',
+    awardTitle: 'Certificate of Participation',
+    imagePath: '/templates/december-my2027-participation.jpg',
+    width: 1024,
+    height: 738,
+    hasEventAndCollegeFields: false,
+    coords: {
+      name: { x: 512, y: 368, maxWidth: 560, baseSize: 36, color: '#202124' },
+      date: { x: 189, y: 610, maxWidth: 145, baseSize: 14, color: '#202124' },
+      signature: { x: 836, y: 604, maxWidth: 160, baseSize: 32, color: '#1a73e8' },
+      qr: { x: 916, y: 618, size: 70 },
+      credentialId: { x: 38, y: 696 },
+    },
+  },
+  {
+    id: 'dec-my2027-winner',
+    month: 'DECEMBER',
+    label: 'December: My 2027 Make It Happen Night (Top Creator)',
+    badge: 'Winner',
+    eventName: 'My 2027: Make It Happen Night',
+    awardTitle: 'Top Game Creator',
+    imagePath: '/templates/december-my2027-winner.jpg',
+    width: 1024,
+    height: 738,
+    hasEventAndCollegeFields: false,
+    coords: {
+      name: { x: 512, y: 368, maxWidth: 560, baseSize: 36, color: '#202124' },
+      date: { x: 189, y: 610, maxWidth: 145, baseSize: 14, color: '#202124' },
+      signature: { x: 836, y: 604, maxWidth: 160, baseSize: 32, color: '#1a73e8' },
       qr: { x: 916, y: 618, size: 70 },
       credentialId: { x: 38, y: 696 },
     },
